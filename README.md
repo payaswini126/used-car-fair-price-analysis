@@ -12,6 +12,10 @@ SQL (MySQL 8 schema + 10 analysis queries) · Python / Pandas · scikit-learn ·
 - `/` : story, KPIs, dashboard (depreciation curves, brand value loss, seller verdicts, model accuracy) and an explorer for every listing
 - `/checker/` : fair-price checker. Enter a listing's details and get a fair price, a verdict and the closest real comparables
 
+| Dashboard section | Mobile (390 px) |
+|---|---|
+| <img src="docs/screenshots/dashboard-section.png" alt="Dashboard section with depreciation curve, brand bars and seller verdicts" width="560"> | <img src="docs/screenshots/mobile.png" alt="Mobile hero" width="240"> |
+
 ## 1. The problem
 India sold about **5.9 million used cars in FY2024-25** (Indian Blue Book, 7th edition, Mahindra First Choice and Volkswagen Pre-owned Certified), more than new cars. Buyers still have no trustworthy price tag.
 
