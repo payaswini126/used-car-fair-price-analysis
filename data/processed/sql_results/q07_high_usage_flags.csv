@@ -1,0 +1,5 @@
+usage_band,listings,avg_price_lakh,avg_age
+a) Low (<8k km/yr),1850,4.23,8.0
+b) Normal (8-15k),2668,4.86,6.8
+c) Heavy (15-25k),1526,6.38,5.0
+"d) Very heavy (25k+, likely taxi/fleet)",649,6.92,3.5

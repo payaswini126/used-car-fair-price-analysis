@@ -1,0 +1,135 @@
+{
+  "listings": 6693,
+  "raw_rows": 8128,
+  "brands": 31,
+  "models": 197,
+  "median_price_lakh": 4.2,
+  "effects_pct": {
+    "per_year_pct": -10.0,
+    "km_double_pct": -2.9,
+    "second_owner_pct": -7.1,
+    "third_owner_pct": -11.6,
+    "fourth_owner_pct": -14.3,
+    "automatic_pct": 19.1,
+    "diesel_pct": 16.6,
+    "dealer_pct": 5.4
+  },
+  "hedonic_perf": {
+    "mape_pct": 17.237,
+    "r2_log": 0.903
+  },
+  "gb_perf": {
+    "mape_pct": 15.158,
+    "median_ape_pct": 10.901,
+    "r2_log": 0.925,
+    "within_10_pct": 46.466
+  },
+  "verdict_share_pct": {
+    "Fair": 75.5,
+    "Overpriced": 13.8,
+    "Too cheap - inspect": 10.7
+  },
+  "overpriced_listings": 923,
+  "overpay_total_crore": 15.17,
+  "overpay_median_inr": 106000,
+  "spread_p90_p10_median": 1.43,
+  "spread_groups": 217,
+  "by_seller": [
+    {
+      "seller_type": "Dealer",
+      "listings": 657,
+      "overpriced_pct": 11.7,
+      "too_cheap_pct": 7.0,
+      "median_gap_pct": 0.2
+    },
+    {
+      "seller_type": "Individual",
+      "listings": 6009,
+      "overpriced_pct": 14.0,
+      "too_cheap_pct": 11.1,
+      "median_gap_pct": 0.3
+    },
+    {
+      "seller_type": "Trustmark Dealer",
+      "listings": 27,
+      "overpriced_pct": 7.4,
+      "too_cheap_pct": 0.0,
+      "median_gap_pct": 1.8
+    }
+  ],
+  "brand_depreciation": [
+    {
+      "brand": "Renault",
+      "listings": 206,
+      "per_year_pct": -9.2,
+      "retained_5y_pct": 61.6
+    },
+    {
+      "brand": "Maruti",
+      "listings": 2087,
+      "per_year_pct": -9.3,
+      "retained_5y_pct": 61.5
+    },
+    {
+      "brand": "Nissan",
+      "listings": 73,
+      "per_year_pct": -9.4,
+      "retained_5y_pct": 60.9
+    },
+    {
+      "brand": "Volkswagen",
+      "listings": 170,
+      "per_year_pct": -10.4,
+      "retained_5y_pct": 57.6
+    },
+    {
+      "brand": "Mahindra",
+      "listings": 706,
+      "per_year_pct": -10.7,
+      "retained_5y_pct": 56.7
+    },
+    {
+      "brand": "Tata",
+      "listings": 632,
+      "per_year_pct": -11.5,
+      "retained_5y_pct": 54.4
+    },
+    {
+      "brand": "Toyota",
+      "listings": 324,
+      "per_year_pct": -12.0,
+      "retained_5y_pct": 52.9
+    },
+    {
+      "brand": "Hyundai",
+      "listings": 1206,
+      "per_year_pct": -12.0,
+      "retained_5y_pct": 52.8
+    },
+    {
+      "brand": "Ford",
+      "listings": 353,
+      "per_year_pct": -12.5,
+      "retained_5y_pct": 51.3
+    },
+    {
+      "brand": "Chevrolet",
+      "listings": 216,
+      "per_year_pct": -12.7,
+      "retained_5y_pct": 50.8
+    },
+    {
+      "brand": "Honda",
+      "listings": 360,
+      "per_year_pct": -13.3,
+      "retained_5y_pct": 49.0
+    },
+    {
+      "brand": "Skoda",
+      "listings": 69,
+      "per_year_pct": -17.6,
+      "retained_5y_pct": 38.0
+    }
+  ],
+  "band_pct": 20.0
+}

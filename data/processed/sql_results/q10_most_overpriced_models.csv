@@ -1,0 +1,11 @@
+model,listings,overpriced_pct,avg_gap_thousand_inr
+Maruti 800,89,31.5,1.7
+Mahindra Xylo,49,30.6,11.7
+Maruti Zen,59,28.8,1.7
+Chevrolet Spark,42,26.2,3.6
+Chevrolet Beat,61,23.0,2.4
+Tata Manza,44,22.7,-0.3
+Tata Indica,137,22.6,6.2
+Renault Duster,71,19.7,5.4
+Ford Fiesta,52,19.2,4.1
+Tata Zest,42,19.0,4.8
