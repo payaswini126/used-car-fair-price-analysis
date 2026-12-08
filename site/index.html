@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FairWheels · Is that used car fairly priced? | Data Analyst project by Payaswini N</title>
+<meta name="description" content="Analysis of 6,693 real Indian used-car listings (CarDekho): depreciation, owner penalties, a fair-price model and an interactive dashboard.">
+<meta name="theme-color" content="#121019">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23D7FF3D' stroke='%2315131F' stroke-width='4'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' font-family='Arial' font-weight='700'%3E%E2%82%B9%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="/"><i aria-hidden="true">₹</i>FairWheels</a>
+  <a class="pill hide-sm" href="#story">Story</a>
+  <a class="pill hide-sm" href="#dashboard">Dashboard</a>
+  <a class="pill" href="#explore">Explore</a>
+  <a class="pill cta" href="/checker/">Price checker</a>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="field" aria-label="Interactive scatter of real used-car listings: car age against asking price, coloured by pricing verdict" role="img"></canvas>
+  <div class="hud tl mono" aria-hidden="true">2026 Edition · Data Analyst · Project No.006<br>Source: CarDekho listings · <b id="hud-n">6,693</b> cars</div>
+  <div class="hud tr mono" aria-hidden="true">Directions:<ol><li>Hover a dot to inspect a car</li><li>Press &amp; drag to pull the market</li><li>Scroll to sort it by age</li></ol></div>
+  <div class="hud br mono" aria-hidden="true">X <b id="hud-x">000</b> · Y <b id="hud-y">000</b><br>Mode <b id="hud-mode">CLOUD</b></div>
+  <div class="tip" id="tip" role="status" aria-live="polite"></div>
+  <span class="sticker s1" style="background:var(--lime);left:62%;top:22%;rotate:-8deg" data-drag>2nd owner = −7.1%</span>
+  <span class="sticker s2" style="background:var(--pink);left:74%;top:46%;rotate:6deg;animation-delay:-2s" data-drag>1 in 7 overpriced 🚩</span>
+  <span class="sticker s3" style="background:var(--butter);left:56%;top:64%;rotate:-3deg;animation-delay:-3.5s" data-drag>−10% a year ⏳</span>
+  <div class="wrap">
+    <p class="mono reveal" style="color:var(--lime)">Fix My Itch problem #1 · Automotive</p>
+    <h1 class="reveal" style="--i:1">Is that used car <span class="serif">fairly</span> priced?</h1>
+    <p class="lede reveal" style="--i:2">First-time buyers can't verify a car's history or its fair price. I analysed 6,693 real Indian listings to put numbers on depreciation, owner count and mileage, then built a fair-price model that flags overpriced cars.</p>
+    <div class="btn-row reveal" style="--i:3">
+      <a class="btn" href="/checker/">Check a car's price →</a>
+      <a class="scroll-cue mono" href="#story"><span aria-hidden="true"></span>Scroll to continue</a>
+    </div>
+    <div class="legend-dots mono reveal" style="--i:4" aria-hidden="true"><span><i style="background:#BFF0D8"></i>Fair</span><span><i style="background:#FF6B57"></i>Overpriced</span><span><i style="background:#FFD964"></i>Too cheap, inspect</span></div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>6,693 real listings</span><span>31 brands</span><span>197 models</span><span>−10% value per year</span><span>4th owner = −14.3%</span><span>₹15.17 crore asked above fair value</span><span>R² 0.925 fair-price model</span>
+  <span>6,693 real listings</span><span>31 brands</span><span>197 models</span><span>−10% value per year</span><span>4th owner = −14.3%</span><span>₹15.17 crore asked above fair value</span><span>R² 0.925 fair-price model</span>
+</div></div>
+
+<main id="main">
+<section id="story">
+  <div class="wrap story">
+    <div>
+      <span class="eyebrow mono reveal">01 · The itch</span>
+      <h2 class="reveal" style="--i:1">5.9 million used cars a year. <span class="serif">Zero</span> price tags you can trust.</h2>
+      <p class="lead reveal" style="--i:2">India sold about 5.9 million pre-owned cars in FY2024-25 (Indian Blue Book), more than new cars. Yet a buyer looking at a 2014 Swift sees asking prices that differ by thousands of rupees for what looks like the same car.</p>
+      <p class="reveal" style="--i:3">Razorpay's <a href="https://razorpay.com/m/fix-my-itch/">Fix My Itch</a> list, built from 50,000+ people, ranks this as its <strong>#1 problem</strong>: <em>"Why can't first time used car buyers verify car histories, conditions and future maintenance costs?"</em> History and condition need inspections, but the price half can be solved with data. That is what this project does.</p>
+      <p class="reveal" style="--i:4"><strong>Business question:</strong> How much should a used car cost given its model, age, kilometres, owners, fuel and gearbox, and which listings are asking far more (or suspiciously less) than that?</p>
+    </div>
+    <div class="quote reveal" style="--i:2">
+      <svg class="doodle" style="right:-18px;top:-30px" width="90" height="70" viewBox="0 0 90 70" aria-hidden="true"><path d="M5 60 C 25 10, 55 10, 70 40 S 85 55, 86 20" fill="none" stroke="#15131F" stroke-width="3" stroke-linecap="round"/><path d="M78 24 l8 -6 l2 10" fill="none" stroke="#15131F" stroke-width="3" stroke-linecap="round"/></svg>
+      <blockquote>"Same model, same year: a top-10% listing typically asks <span id="spread">1.43×</span> what a bottom-10% one does."</blockquote>
+      <p class="src mono">Median p90/p10 asking-price ratio across 217 model-year groups with 10+ listings</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="bento">
+      <article class="card c-lime reveal" style="--i:0"><div class="bubble" aria-hidden="true">🚗</div><div class="big" data-count="6693">6,693</div><p>clean listings analysed (from 8,128 raw rows, duplicates and incomplete rows removed)</p></article>
+      <article class="card c-lilac reveal" style="--i:1"><div class="bubble" aria-hidden="true">⏳</div><div class="big" data-count="10" data-prefix="−" data-suffix="%">−10%</div><p>value lost for every extra year of age, like for like (same model, km, owners)</p></article>
+      <article class="card c-coral reveal" style="--i:2"><div class="bubble" aria-hidden="true">🚩</div><div class="big" data-count="13.8" data-dec="1" data-suffix="%">13.8%</div><p>of listings ask more than 20% above the model's fair price (923 cars)</p></article>
+      <article class="card c-mint reveal" style="--i:3"><div class="bubble" aria-hidden="true">🎯</div><div class="big" data-count="10.9" data-dec="1" data-suffix="%">10.9%</div><p>median error of the fair-price model on cars it never saw (5-fold, R² 0.925)</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="drivers" style="background:var(--paper-2)">
+  <div class="wrap sticky-wrap">
+    <div class="pin">
+      <span class="eyebrow mono reveal">02 · What moves the price</span>
+      <h2 class="reveal" style="--i:1">Every extra <span class="serif">owner</span> costs you.</h2>
+      <p class="lead reveal" style="--i:2">A hedonic regression on log price compares like with like: same model group, fuel, gearbox, seller type, age and kilometres. Each card is the price effect of changing one thing.</p>
+      <p class="mono reveal" style="--i:3">Ridge regression · 5-fold MAPE 17.2% · R² (log) 0.903</p>
+    </div>
+    <div>
+      <div class="driver c-lime reveal"><div class="num">−10.0%</div><div><h3>+1 year older</h3><p>Each year of age takes about a tenth off the price. After 5 years the average car keeps roughly 59% of its value.</p></div></div>
+      <div class="driver c-coral reveal"><div class="num">−7.1%</div><div><h3>Second owner</h3><p>Versus a first-owner car. It grows to −11.6% for a third owner and −14.3% for a fourth or later.</p></div></div>
+      <div class="driver c-sky reveal"><div class="num">−2.9%</div><div><h3>Double the kilometres</h3><p>Once age is known, mileage matters much less than buyers think. Age and owner count carry most of the signal.</p></div></div>
+      <div class="driver c-butter reveal"><div class="num">+19.1%</div><div><h3>Automatic gearbox</h3><p>Automatics hold a large premium over manual versions of the same model group.</p></div></div>
+      <div class="driver c-pink reveal"><div class="num">+16.6%</div><div><h3>Diesel vs petrol</h3><p>Diesels list higher in this 2020 snapshot. In Delhi-NCR, check the end-of-life rules for 10-year-old diesels (BS-III and older) before paying this premium.</p></div></div>
+      <div class="driver c-mint reveal"><div class="num">+5.4%</div><div><h3>Dealer vs individual</h3><p>Dealers charge a small premium for the same car, which pays for paperwork and some warranty.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="dashboard" class="dark">
+  <div class="wrap">
+    <span class="eyebrow mono reveal" style="background:var(--lime);color:var(--ink)">03 · Dashboard</span>
+    <h2 class="reveal" style="--i:1">The market, <span class="serif" style="color:var(--lime)">decoded</span>.</h2>
+    <p class="lead reveal" style="--i:2">Interactive views of the same data. Switch models, compare brands, and see where the fair-price model disagrees with sellers.</p>
+    <div class="dash">
+      <article class="card full wipe" id="curve-card">
+        <div class="card-head"><div><p class="mono">Depreciation curve · median asking price by age</p><h3 id="curve-title">Maruti Swift</h3></div>
+          <div class="toggle" id="curve-toggle" role="group" aria-label="Choose a model"><span class="ind" aria-hidden="true"></span></div></div>
+        <svg class="chart" id="curve" viewBox="0 0 900 300" role="img" aria-label="Line chart of median asking price by car age for the chosen model"></svg>
+      </article>
+      <article class="card wipe">
+        <div class="card-head"><div><p class="mono">Annual value loss by brand</p><h3>Renault &amp; Maruti lose value slowest</h3></div>
+          <div class="toggle" id="brand-toggle" role="group" aria-label="Brand metric"><span class="ind" aria-hidden="true"></span>
+            <button type="button" aria-pressed="true" data-k="per_year_pct">% per year</button><button type="button" aria-pressed="false" data-k="retained_5y_pct">Kept after 5y</button></div></div>
+        <div class="pbars" id="brand-bars"></div>
+        <p class="mono" style="margin-top:12px">Within-brand regression, model + km controlled, brands with 60+ listings</p>
+      </article>
+      <article class="card wipe">
+        <div class="card-head"><div><p class="mono">Pricing verdict by seller type</p><h3>Individuals overprice more often</h3></div></div>
+        <div id="seller-stacks"></div>
+        <div class="key"><span><i style="background:var(--butter)"></i>Too cheap, inspect (&lt; −20%)</span><span><i style="background:var(--mint)"></i>Fair (±20%)</span><span><i style="background:var(--coral)"></i>Overpriced (&gt; +20%)</span></div>
+        <div class="kpi-pair">
+          <div class="kpi-mini c-lime"><p>Asked above fair value</p><b>₹15.17 Cr</b><p>across 923 overpriced listings</p></div>
+          <div class="kpi-mini c-lilac"><p>Typical overpay</p><b>₹1.06 L</b><p>median per overpriced car</p></div>
+        </div>
+      </article>
+      <article class="card full wipe">
+        <div class="card-head"><div><p class="mono">Fair-price model accuracy · HistGradientBoosting, 5-fold out-of-fold</p><h3>How close is the model?</h3></div></div>
+        <div class="pbars" id="model-bars"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="explore">
+  <div class="wrap">
+    <span class="eyebrow mono reveal">04 · Explore every listing</span>
+    <h2 class="reveal" style="--i:1">Filter. Compare. <span class="serif">Spot the red flags.</span></h2>
+    <p class="lead reveal" style="--i:2">All 6,693 listings with the model's fair price. Pick filters and the KPIs, scatter and table update together, like a Power BI report page.</p>
+    <div class="explorer">
+      <aside class="panel light" aria-label="Filters">
+        <h3>Search</h3><input type="search" id="f-q" placeholder="e.g. Swift, Innova" aria-label="Search car name">
+        <h3>Brand</h3><select id="f-brand" aria-label="Brand"><option value="">All brands</option></select>
+        <h3>Fuel</h3><div class="toggle light" id="f-fuel" role="group" aria-label="Fuel"><span class="ind" aria-hidden="true"></span>
+          <button type="button" aria-pressed="true" data-v="">All</button><button type="button" aria-pressed="false" data-v="Petrol">Petrol</button><button type="button" aria-pressed="false" data-v="Diesel">Diesel</button><button type="button" aria-pressed="false" data-v="CNG">CNG</button></div>
+        <h3>Gearbox</h3><div class="toggle light" id="f-trans" role="group" aria-label="Gearbox"><span class="ind" aria-hidden="true"></span>
+          <button type="button" aria-pressed="true" data-v="">All</button><button type="button" aria-pressed="false" data-v="Manual">Manual</button><button type="button" aria-pressed="false" data-v="Automatic">Auto</button></div>
+        <h3>Verdict</h3><div class="chips" id="f-verdict">
+          <button type="button" class="chip" aria-pressed="true" data-v="Overpriced" style="--chip:var(--coral)">Overpriced</button>
+          <button type="button" class="chip" aria-pressed="true" data-v="Fair" style="--chip:var(--mint)">Fair</button>
+          <button type="button" class="chip" aria-pressed="true" data-v="Too cheap - inspect" style="--chip:var(--butter)">Too cheap</button></div>
+        <h3>Max age: <span id="f-age-v">26</span> yrs</h3><input type="range" id="f-age" min="0" max="26" value="26" aria-label="Maximum age in years">
+        <h3>Owner</h3><select id="f-owner" aria-label="Owner"><option value="">Any owner</option><option>First Owner</option><option>Second Owner</option><option>Third Owner</option><option>Fourth &amp; Above Owner</option></select>
+      </aside>
+      <div class="results">
+        <div class="mini-kpis" aria-live="polite">
+          <div class="c-lime"><b id="k-n">–</b><span>Listings</span></div>
+          <div class="c-lilac"><b id="k-med">–</b><span>Median ask</span></div>
+          <div class="c-coral"><b id="k-over">–</b><span>Overpriced</span></div>
+          <div class="c-mint"><b id="k-gap">–</b><span>Median gap</span></div>
+        </div>
+        <canvas class="scatter" id="scatter" aria-label="Scatter of fair price against asking price for filtered listings" role="img"></canvas>
+        <div class="table-wrap"><table><caption class="sr-only">Filtered listings, sorted by biggest gap above fair price</caption>
+          <thead><tr><th scope="col">Car</th><th scope="col">Year</th><th scope="col">Km</th><th scope="col">Owner</th><th scope="col">Asking</th><th scope="col">Fair</th><th scope="col">Gap</th><th scope="col">Verdict</th></tr></thead>
+          <tbody id="rows"></tbody></table></div>
+        <p class="mono" id="t-note" style="margin-top:10px">Showing top 60 by gap</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="recs" style="background:var(--paper-2)">
+  <div class="wrap">
+    <span class="eyebrow mono reveal">05 · So what?</span>
+    <h2 class="reveal" style="--i:1">Recommendations</h2>
+    <div class="recs">
+      <article class="card c-lime reveal" style="--i:0"><span class="who mono">For buyers</span><h3>Negotiate with numbers</h3><p>Start from the fair price, then subtract about 7% for a second owner and 12% for a third. If a listing is more than 20% above fair, ask why or walk away. If it is more than 20% below, get an inspection first: 10.7% of listings fall there.</p></article>
+      <article class="card c-sky reveal" style="--i:1"><span class="who mono">For marketplaces</span><h3>Show a fair-price badge</h3><p>A simple model already lands within ±10% for 46% of cars and has a median error of 10.9%. A "Great / Fair / High price" badge on each listing (as on CarGurus) would directly address the Fix My Itch problem.</p></article>
+      <article class="card c-pink reveal" style="--i:2"><span class="who mono">For dealers &amp; sellers</span><h3>Price to sell, not to sit</h3><p>Individuals overprice more often than dealers (14.0% vs 11.7%). Pricing near the model value, and stating owner count and service history up front, cuts haggling. Mileage matters less than age (−2.9% for double the km).</p></article>
+    </div>
+    <p class="reveal" style="margin-top:28px"><a class="btn" href="/checker/">Try the fair-price checker →</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap cols">
+    <div><p class="mono" style="color:var(--lime)">FairWheels · Data Analyst portfolio project</p><p>Built by <strong>Payaswini N</strong> with Python (Pandas, scikit-learn), SQL (MySQL schema, tested on DuckDB) and a hand-written HTML/CSS/JS dashboard.</p></div>
+    <div><p class="mono">Data</p><p><a href="https://www.kaggle.com/datasets/nehalbirla/vehicle-dataset-from-cardekho">CarDekho Vehicle dataset</a> by Nehal Birla, ODbL / DbCL. Real listings, 2020 snapshot.</p></div>
+    <div><p class="mono">Links</p><p><a href="https://github.com/payaswini126/used-car-fair-price-analysis">GitHub repo</a><br><a href="https://payaswini-portfolio-seven.vercel.app/">Portfolio</a><br><a href="https://razorpay.com/m/fix-my-itch/">Fix My Itch</a></p></div>
+  </div>
+</footer>
+<script src="/assets/common.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

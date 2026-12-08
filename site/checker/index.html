@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fair-price checker · FairWheels | Payaswini N</title>
+<meta name="description" content="Estimate a fair price for a used car in India from model, year, kilometres, owners, fuel and gearbox, with real comparable listings.">
+<meta name="theme-color" content="#B7A8FF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23D7FF3D' stroke='%2315131F' stroke-width='4'/%3E%3Ctext x='32' y='42' font-size='30' text-anchor='middle' font-family='Arial' font-weight='700'%3E%E2%82%B9%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="/"><i aria-hidden="true">₹</i>FairWheels</a>
+  <a class="pill hide-sm" href="/#dashboard">Dashboard</a>
+  <a class="pill" href="/#explore">Explore</a>
+  <a class="pill cta" href="/checker/" aria-current="page">Price checker</a>
+</nav>
+<header class="page-hero">
+  <span class="sticker" style="background:var(--lime);right:8%;top:120px;rotate:7deg" data-drag>no login 🔓</span>
+  <span class="sticker" style="background:var(--butter);right:20%;bottom:30px;rotate:-6deg;animation-delay:-2s" data-drag>6,693 real comps</span>
+  <div class="wrap">
+    <p class="mono reveal">Tool · Fair-price checker · Hedonic model in your browser</p>
+    <h1 class="reveal" style="--i:1">What should this car <span class="serif">really</span> cost?</h1>
+    <p class="lead reveal" style="--i:2">Enter the details from a listing. You get a fair price from the regression in this project, a verdict on the asking price and the closest real listings to compare against.</p>
+  </div>
+</header>
+<main id="main">
+<section style="padding-top:20px">
+  <div class="wrap checker">
+    <form class="panel reveal" id="form" onsubmit="return false" aria-label="Car details">
+      <div class="form-grid">
+        <label class="full">Model<select id="c-model" required></select></label>
+        <label>Model year<input type="number" id="c-year" min="1994" max="2020" value="2015" required></label>
+        <label>Kilometres driven<input type="number" id="c-km" min="1000" max="500000" step="1000" value="60000" required></label>
+        <label>Fuel<select id="c-fuel"><option>Petrol</option><option>Diesel</option><option>CNG</option><option>LPG</option></select></label>
+        <label>Gearbox<select id="c-trans"><option>Manual</option><option>Automatic</option></select></label>
+        <label>Owner<select id="c-owner"><option>First Owner</option><option>Second Owner</option><option>Third Owner</option><option>Fourth &amp; Above Owner</option></select></label>
+        <label>Seller<select id="c-seller"><option>Individual</option><option>Dealer</option><option>Trustmark Dealer</option></select></label>
+        <label class="full">Asking price (₹, optional)<input type="number" id="c-ask" min="10000" step="5000" placeholder="e.g. 450000"></label>
+      </div>
+      <p class="mono" style="margin-top:16px">Prices are in 2020 rupees (dataset snapshot). Model year is counted from 2020.</p>
+    </form>
+    <div class="card c-paper reveal gauge-wrap" style="--i:1" aria-live="polite">
+      <p class="mono">Estimated fair price</p>
+      <div class="verdict-big" id="o-fair">–</div>
+      <p id="o-range" class="mono">–</p>
+      <div style="width:100%"><div class="range-bar" aria-hidden="true"><span class="pin" id="o-pin" style="left:50%"></span></div>
+        <div class="range-labels"><span>−20% too cheap</span><span>fair</span><span>+20% overpriced</span></div></div>
+      <h3 id="o-verdict" style="margin-top:18px">Add an asking price to get a verdict</h3>
+      <p id="o-why" style="color:var(--ink-2)"></p>
+    </div>
+  </div>
+  <div class="wrap" style="margin-top:28px">
+    <div class="results reveal">
+      <div class="card-head"><div><p class="mono">Closest real listings (same model, ±1 year)</p><h3 id="comp-title">Comparables</h3></div></div>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Car</th><th scope="col">Year</th><th scope="col">Km</th><th scope="col">Owner</th><th scope="col">Fuel</th><th scope="col">Asking</th><th scope="col">Verdict</th></tr></thead><tbody id="comp"></tbody></table></div>
+    </div>
+    <p class="reveal" style="margin-top:24px"><a class="btn" href="/">← Back to the analysis</a></p>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><p class="mono" style="color:var(--lime)">FairWheels · Payaswini N</p><p>Estimates come from a ridge hedonic regression trained on real CarDekho listings (5-fold MAPE about 17%). They are a starting point for negotiation, not a valuation certificate. Always inspect the car and check its service history.</p></div></footer>
+<script src="/assets/common.js"></script>
+<script src="/assets/checker.js"></script>
+</body>
+</html>
