@@ -7,7 +7,7 @@ SQL (MySQL 8 schema + 10 analysis queries) · Python / Pandas · scikit-learn ·
 ![FairWheels dashboard](docs/screenshots/dashboard-desktop.png)
 
 ## Live demo
-**https://used-car-fair-price-analysis.vercel.app** (to be imported on Vercel)
+**https://used-car-fair-price-analysis.vercel.app**
 
 - `/` : story, KPIs, dashboard (depreciation curves, brand value loss, seller verdicts, model accuracy) and an explorer for every listing
 - `/checker/` : fair-price checker. Enter a listing's details and get a fair price, a verdict and the closest real comparables

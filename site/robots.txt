@@ -1,0 +1,5 @@
+# robots.txt for https://used-car-fair-price-analysis.vercel.app/
+User-agent: *
+Allow: /
+
+Sitemap: https://used-car-fair-price-analysis.vercel.app/sitemap.xml
